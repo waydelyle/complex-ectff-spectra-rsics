@@ -1,7 +1,7 @@
 {
-  "title": "Four Complete Complex ECTFF Existence Spectra, Two Open Non-Half-Rank r-SICs, Infinite Complex Families, and 245 Krawczyk-Certified Proofs",
+  "title": "Four Complete Complex ECTFF Existence Spectra, Two Previously Unresolved Non-Half-Rank r-SICs, Infinite Complex Families, and 245 Krawczyk-Certified Proofs",
   "upload_type": "dataset",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "license": "MIT",
   "creators": [
     {
@@ -43,6 +43,11 @@
       "identifier": "10.1016/j.acha.2024.101720",
       "relation": "cites",
       "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2103.03192",
+      "relation": "cites",
+      "scheme": "arxiv"
     },
     {
       "identifier": "arXiv:2605.28738",

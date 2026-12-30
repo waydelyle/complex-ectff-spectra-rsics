@@ -1,5 +1,5 @@
 {
-  "title": "Four Complete Complex ECTFF Existence Spectra, Two Open Non-Half-Rank r-SICs, Infinite Complex Families, and 245 Krawczyk-Certified Proofs",
+  "title": "Four Complete Complex ECTFF Existence Spectra, Two Previously Unresolved Non-Half-Rank r-SICs, Infinite Complex Families, and 245 Krawczyk-Certified Proofs",
   "author": {
     "name": "Wayde Lyle",
     "affiliation": "Independent (Isle of Man)",
@@ -56,12 +56,14 @@
       "F2: (2l, 2l^2+2, l)",
       "F3: (2^d, d*2^d+1, 2^(d-1)) and (2^d, d*2^d+2, 2^(d-1))"
     ],
-    "edf_mub_family": "(m*l, m*(m-1)*l^2+1, l) for m >= 2 (strictly complex for m >= 3)",
+    "edf_mub_family": "(m*l, m*(m-1)*l^2+1, l) for m >= 2 (strictly complex for m >= 3), conditional on an (N, m, l; 1) external difference family (EDF) in a finite abelian group and m mutually unbiased orthonormal bases (MUBs) in C^l",
     "higher_rank_codimension_1_obstruction": "odd D >= 5, 2 <= k <= D-2 over R, C, H (rank 1 already known: van den Berg, Kobayashi, Fickus-Jasper-Mixon)"
   },
   "related_work_self_overlap": {
     "real_grassmannian_packings_doi": "10.5281/zenodo.25779545",
-    "shared_triples_with_census": 0,
-    "real_grassmannian_packings_cells": 90
+    "real_grassmannian_packings_cells": 90,
+    "shared_parameter_triples_with_census": 22,
+    "result_overlap_with_census": 0,
+    "note": "22 of 90 parameter triples coincide with the author's real Grassmannian packing deposit, with zero result overlap because none of those 22 real packings attains the simplex bound (shortfalls 5.2e-5 to 8.4e-2)."
   }
 }

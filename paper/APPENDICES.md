@@ -90,7 +90,7 @@ H_7_31_3
   1,2   (2*sqrt(35)/245)*((571493)*h**0/310400+(-79533)*h**1/4345600+(-42191)*h**2/43456000+(-447)*h**3/17382400+(9)*h**4/21728000+h**5/86912000)
         +I*((2*sqrt(6965)/245)*((20018443)*h**0/61769600+(13733617)*h**1/864774400+(-3441841)*h**2/8647744000+(-49957)*h**3/3459097600+(459)*h**4/4323872000+(51)*h**5/17295488000))
   1,3   (2*sqrt(10)/245)*((-29561)*h**0/49664+(-330583)*h**1/496640+(9253)*h**2/993280+(4951)*h**3/9932800+(-9)*h**4/2483200-h**5/9932800)
-        +I*((2*sqrt(1990)/245)*((-1333241)*h**0/9883136+(-1199703)*h**1/98831360+(9253)*h**2/19766272+(4951)*h**3/1976627200+(-9)*h**4/494156800-h**5/1976627200))
+        +I*((2*sqrt(1990)/245)*((-1333241)*h**0/9883136+(-1199703)*h**1/98831360+(9253)*h**2/197662720+(4951)*h**3/1976627200+(-9)*h**4/494156800-h**5/1976627200))
   1,4   (2*sqrt(35)/245)*((-7)*h**0/20)+I*((2*sqrt(6965)/245)*((7)*h**0/20))
   1,5   (4*sqrt(5)/245)*((1885611)*h**0/2483200+(1811981)*h**1/4966400+(-146943)*h**2/49664000+(-4057)*h**3/19865600+(27)*h**4/24832000+(3)*h**5/99328000)
         +I*((4*sqrt(995)/245)*((-3481737)*h**0/5094400+(-221327)*h**1/10188800+(68581)*h**2/101888000+(979)*h**3/40755200+(-9)*h**4/50944000-h**5/203776000))
@@ -182,6 +182,7 @@ All paths in this repository, its CSV manifests, and its verification scripts ar
 │   ├── verify_sym_cap256.py              # symmetry-reduced 256-bit Arb CAP verifier (12 hostile tests)
 │   ├── audit_sym4_independent.py         # independent Gram-Schmidt all-pairs checker (3,980 pairs)
 │   ├── verify_algebraic_identities.py    # exact SymPy & integer verification of theorem lemmas
+│   ├── verify_appendix_a.py              # parses Appendix A sporadic formulas & verifies against JSON
 │   └── fixtures/                         # 5 self-test fixtures for verifier_hardened.py
 └── figures/
     ├── FIG_spectrum_frontier.png         # Figure 1 (crisp high-DPI PNG)
@@ -195,7 +196,7 @@ shasum -a 256 -c SHA256SUMS
 python3 verification/verify_all.py --mode all
 ```
 
-For a rapid smoke check (manifests, all 77 hostile controls, 4/4 symmetry-reduced CAPs, 36/36 exact symbolic witnesses, 6 sample ordinary CAPs, and all algebraic identities):
+For a rapid smoke check (manifests, all 77 hostile controls, 4/4 symmetry-reduced CAPs, 36/36 exact symbolic witnesses, 6 sample ordinary CAPs, all algebraic identities, and Appendix A vs JSON consistency):
 
 ```sh
 python3 verification/verify_all.py --mode fast

@@ -12,16 +12,19 @@ Verifies:
      plus compact radical (5, 13, 2) check.
   5. All 241/241 ordinary 256-bit Arb Krawczyk CAPs (204 JSON + 37 dyadic .txt with .aux sidecars).
   6. Exact SymPy and integer verification of all algebraic theorem identities and hypercube/quaternionic lemmas.
+  7. Appendix A vs JSON consistency check (parses all 7 sporadic generator tables in paper/APPENDICES.md
+     and verifies exact symbolic equality and 256-bit Arb Schur-complement reconstruction against JSON).
 
 Usage:
-  python3 verification/verify_all.py --mode all      # Full 245 CAP + 36 exact + controls + manifests
-  python3 verification/verify_all.py --mode fast     # Manifests + controls + 4 reduced + 36 exact + sample CAPs + identities
+  python3 verification/verify_all.py --mode all      # Full 245 CAP + 36 exact + controls + manifests + identities + appendix
+  python3 verification/verify_all.py --mode fast     # Manifests + controls + 4 reduced + 36 exact + sample CAPs + identities + appendix
   python3 verification/verify_all.py --mode manifests
   python3 verification/verify_all.py --mode controls
   python3 verification/verify_all.py --mode reduced
   python3 verification/verify_all.py --mode exact
   python3 verification/verify_all.py --mode caps
   python3 verification/verify_all.py --mode identities
+  python3 verification/verify_all.py --mode appendix
 """
 import os
 for _k in ("VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -66,7 +69,7 @@ def cert_triple(path: Path):
 
 
 def verify_manifests():
-    print("\n=== [1/6] MANIFESTS AND CENSUS DEDUPLICATION ===", flush=True)
+    print("\n=== [1/7] MANIFESTS AND CENSUS DEDUPLICATION ===", flush=True)
     cat = list(csv.DictReader((DATA / "master_catalog.csv").open(newline="")))
     ts = [(int(r["D"]), int(r["N"]), int(r["k"])) for r in cat]
     assert len(cat) == len(set(ts)) == 178, f"Expected 178 distinct triples, got {len(cat)}"
@@ -188,7 +191,7 @@ def verify_lex_colex_controls():
 
 
 def verify_controls():
-    print("\n=== [2/6] HOSTILE NEGATIVE AND POSITIVE CONTROLS ===", flush=True)
+    print("\n=== [2/7] HOSTILE NEGATIVE AND POSITIVE CONTROLS ===", flush=True)
     subprocess.run(
         [sys.executable, "-B", str(VDIR / "verifier_hardened.py"), "--mode", "selftest", "--threads", "1"],
         check=True,
@@ -202,7 +205,7 @@ def verify_controls():
 
 
 def verify_reduced():
-    print("\n=== [3/6] SYMMETRY-REDUCED 256-BIT ARB KRAWCZYK CAPS (4/4) ===", flush=True)
+    print("\n=== [3/7] SYMMETRY-REDUCED 256-BIT ARB KRAWCZYK CAPS (4/4) ===", flush=True)
     res = subprocess.run(
         [sys.executable, "-B", str(VDIR / "verify_sym_cap256.py"), "--threads", "1"],
         check=True,
@@ -282,7 +285,7 @@ def verify_compact_5_13_2():
 
 
 def verify_exact():
-    print("\n=== [4/6] EXACT SYMBOLIC CERTIFICATES (36/36) ===", flush=True)
+    print("\n=== [4/7] EXACT SYMBOLIC CERTIFICATES (36/36) ===", flush=True)
     files = sorted((CERTS / "exact").glob("*.json"))
     assert len(files) == 36
     t0 = time.time()
@@ -311,7 +314,7 @@ def verify_exact():
 
 def verify_caps(sample_only=False):
     label = "SAMPLE ORDINARY CAPS (6)" if sample_only else "ALL ORDINARY 256-BIT ARB KRAWCZYK CAPS (241/241)"
-    print(f"\n=== [5/6] {label} ===", flush=True)
+    print(f"\n=== [5/7] {label} ===", flush=True)
     json_files = sorted((CERTS / "cap_ordinary").glob("*.json"))
     txt_files = sorted((CERTS / "cap_ordinary").glob("*.txt"))
     assert len(json_files) == 204 and len(txt_files) == 37
@@ -368,15 +371,20 @@ def verify_caps(sample_only=False):
 
 
 def verify_identities():
-    print("\n=== [6/6] EXACT ALGEBRAIC THEOREM IDENTITIES ===", flush=True)
+    print("\n=== [6/7] EXACT ALGEBRAIC THEOREM IDENTITIES ===", flush=True)
     subprocess.run([sys.executable, "-B", str(VDIR / "verify_algebraic_identities.py")], check=True)
+
+
+def verify_appendix():
+    print("\n=== [7/7] APPENDIX A VS JSON CONSISTENCY ===", flush=True)
+    subprocess.run([sys.executable, "-B", str(VDIR / "verify_appendix_a.py")], check=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--mode",
-        choices=["all", "fast", "manifests", "controls", "reduced", "exact", "caps", "identities"],
+        choices=["all", "fast", "manifests", "controls", "reduced", "exact", "caps", "identities", "appendix"],
         default="all",
     )
     args = ap.parse_args()
@@ -395,6 +403,8 @@ def main():
         verify_caps(sample_only=True)
     if args.mode in ("all", "fast", "identities"):
         verify_identities()
+    if args.mode in ("all", "fast", "appendix"):
+        verify_appendix()
     print(f"\nALL REQUESTED VERIFICATION STAGES PASSED ({args.mode}) in {time.time() - t0:.1f}s.")
 
 
