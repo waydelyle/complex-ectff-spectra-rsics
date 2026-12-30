@@ -11,8 +11,16 @@ import numpy as np
 from scipy.linalg import inv
 HERE=Path(__file__).resolve().parent
 CASES={5:(23,2,'c3'),7:(47,3,'varw'),6:(36,2,'wh'),8:(64,3,'wh')}
-def need(cond,msg):
-    if not cond:raise ValueError(msg)
+def _require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise ValueError(msg)
+
+
+def _reject_json_constant(val: str) -> None:
+    raise ValueError(f'Non-standard JSON numeric constant rejected: {val!r}')
+
+
+need = _require
 def eye(n):
     M=acb_mat(n,n)
     for i in range(n):M[i,i]=1
@@ -291,7 +299,7 @@ def check_all(data,points):
         need(z.real<k,'distinctness')
     return n*(n-1)//2
 def validate(data):
-    def integer(z):return type(z)==int and abs(z)<2**180
+    def integer(z):return not isinstance(z,bool) and isinstance(z,int) and abs(z)<2**180
     def indices(v,m,b):
         need(type(v)==list and len(v)==m and all(integer(i) and 0<=i<b for i in v) and len(set(v))==m,'index list')
     need(type(data)==dict and all(integer(data.get(q)) for q in ('D','N','k')),'triple type')
@@ -349,8 +357,10 @@ def verify(data):
 def unique(items):
     need(len(dict(items))==len(items),'duplicate key')
     return dict(items)
+def _loads_strict(text):
+    return json.loads(text,object_pairs_hook=unique,parse_constant=_reject_json_constant)
 def read(path):
-    return json.loads(path.read_text(),object_pairs_hook=unique)
+    return _loads_strict(path.read_text())
 def controls(paths):
     samples={p['D']:p for p in map(read,paths)}
     need(set(samples)==set(CASES),'incomplete tests')
@@ -361,6 +371,11 @@ def controls(paths):
         try:verify(s)
         except (ValueError,ZeroDivisionError,np.linalg.LinAlgError) as e:
             print('negative',d,name,'REJECT',str(e),flush=True)
+        else:raise RuntimeError('corruption accepted '+name)
+    def test_raw(name,fun):
+        try:fun()
+        except ValueError as e:
+            print('negative','json',name,'REJECT',str(e),flush=True)
         else:raise RuntimeError('corruption accepted '+name)
     test(5,'duplicate orbit',lambda s:s['omit'].__setitem__(0,s['omit'][1]))
     test(5,'duplicate minor row',lambda s:s['rows'].__setitem__(0,s['rows'][1]))
@@ -374,6 +389,12 @@ def controls(paths):
     test(8,'missing eigenline',lambda s:s['basis'].__setitem__(1,[]))
     test(8,'swapped components',lambda s:s['coords'].reverse())
     test(8,'invalid scalar type',lambda s:s['coords'].__setitem__(0,True))
+    test(8,'boolean D',lambda s:s.__setitem__('D',True))
+    test(8,'nan coordinate',lambda s:s['coords'].__setitem__(0,float('nan')))
+    test(8,'infinity coordinate',lambda s:s['coords'].__setitem__(0,float('inf')))
+    test_raw('JSON NaN',lambda:_loads_strict('{"D": NaN}'))
+    test_raw('JSON Infinity',lambda:_loads_strict('{"D": Infinity}'))
+    test_raw('JSON -Infinity',lambda:_loads_strict('{"D": -Infinity}'))
     print('ALL CONTROLS PASS')
 if __name__=='__main__':
     ap=argparse.ArgumentParser()

@@ -17,6 +17,7 @@ for _k in ("VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", 
 
 import ast
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -41,14 +42,34 @@ EXPECTED_STEMS = [
 H_SYM = sp.Symbol("h", real=True)
 
 
+def _require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise ValueError(msg)
+
+
+def _reject_json_constant(val: str) -> None:
+    raise ValueError(f"Non-standard JSON numeric constant rejected: {val!r}")
+
+
+def _loads_strict(text: str):
+    return json.loads(text, parse_constant=_reject_json_constant)
+
+
+def _require_int(val, name: str) -> int:
+    if isinstance(val, bool) or not isinstance(val, int):
+        raise ValueError(f"Expected integer for {name}, got {type(val).__name__}: {val!r}")
+    return val
+
+
 def parse_sympy_safe(expr_str: str) -> sp.Expr:
     """Safely parse an arithmetic expression with integers, sqrt, I, and h using AST whitelist."""
+    _require(isinstance(expr_str, str), f"Expression must be a string, got {type(expr_str).__name__}")
     tree = ast.parse(expr_str.strip(), mode="eval")
 
     def _eval(node):
         if isinstance(node, ast.Expression):
             return _eval(node.body)
-        if isinstance(node, ast.Constant) and isinstance(node.value, int):
+        if isinstance(node, ast.Constant) and isinstance(node.value, int) and not isinstance(node.value, bool):
             return sp.Integer(node.value)
         if isinstance(node, ast.Name):
             if node.id == "I":
@@ -90,12 +111,13 @@ def parse_sympy_safe(expr_str: str) -> sp.Expr:
 
 def eval_acb_safe(expr_str: str, h_ball: arb | None = None) -> acb:
     """Safely evaluate an expression in 256-bit Acb ball arithmetic using AST whitelist."""
+    _require(isinstance(expr_str, str), f"Expression must be a string, got {type(expr_str).__name__}")
     tree = ast.parse(expr_str.strip(), mode="eval")
 
     def _eval(node) -> acb:
         if isinstance(node, ast.Expression):
             return _eval(node.body)
-        if isinstance(node, ast.Constant) and isinstance(node.value, int):
+        if isinstance(node, ast.Constant) and isinstance(node.value, int) and not isinstance(node.value, bool):
             return acb(node.value)
         if isinstance(node, ast.Name):
             if node.id == "I":
@@ -124,14 +146,18 @@ def eval_acb_safe(expr_str: str, h_ball: arb | None = None) -> acb:
             if isinstance(node.op, ast.Div):
                 return l / r
             if isinstance(node.op, ast.Pow):
-                if isinstance(node.right, ast.Constant) and isinstance(node.right.value, int):
+                if (
+                    isinstance(node.right, ast.Constant)
+                    and isinstance(node.right.value, int)
+                    and not isinstance(node.right.value, bool)
+                ):
                     return l ** node.right.value
                 raise ValueError("Non-integer exponent")
             raise ValueError(f"Disallowed binary op: {type(node.op)}")
         if isinstance(node, ast.Call):
             if isinstance(node.func, ast.Name) and node.func.id == "sqrt" and len(node.args) == 1 and not node.keywords:
                 arg = _eval(node.args[0])
-                assert arg.imag.contains(0) and arg.real > 0, f"Non-positive radicand: {arg}"
+                _require(arg.imag.contains(0) and arg.real > 0, f"Non-positive radicand: {arg}")
                 return acb(arg.real.sqrt())
             raise ValueError(f"Disallowed call: {ast.dump(node)}")
         raise ValueError(f"Disallowed AST node: {ast.dump(node)}")
@@ -198,17 +224,23 @@ def certify_sextic_root(d: dict) -> arb:
             acc = acc * x + c * (deg - idx)
         return acc
 
-    x = arb(d["real_root"])
+    raw_root = d.get("real_root")
+    if isinstance(raw_root, bool) or not isinstance(raw_root, (str, int, float)):
+        raise ValueError(f"Invalid real_root type: {type(raw_root).__name__}")
+    if isinstance(raw_root, float) and not math.isfinite(raw_root):
+        raise ValueError(f"Non-finite real_root: {raw_root!r}")
+    x = arb(raw_root)
+    _require(x.is_finite(), f"Non-finite Arb real_root: {raw_root!r}")
     for _ in range(8):
         x = x - eval_p(x) / eval_dp(x)
     mid = x.mid()
     eps = arb(2) ** (-230)
     lo = mid - eps
     hi = mid + eps
-    assert eval_p(lo) * eval_p(hi) < 0, "Failed sign change bracket for sextic root"
+    _require(eval_p(lo) * eval_p(hi) < 0, "Failed sign change bracket for sextic root")
     box = lo.union(hi)
     dp_box = eval_dp(box)
-    assert not dp_box.contains(0), "Derivative contains 0 on root bracket"
+    _require(not dp_box.contains(0), "Derivative contains 0 on root bracket")
     return box
 
 
@@ -250,16 +282,19 @@ def verify_stem(stem: str, entries: dict[tuple[int, int], str], strict_check: bo
     cert_path = EXACT_DIR / f"{stem}.json"
     if not cert_path.is_file():
         raise RuntimeError(f"Missing exact certificate JSON: {cert_path}")
-    d = json.loads(cert_path.read_text())
-    D, N, k = int(d["D"]), int(d["N"]), int(d["k"])
+    d = _loads_strict(cert_path.read_text())
+    _require(isinstance(d, dict), f"{stem}: certificate JSON must be an object")
+    D = _require_int(d.get("D"), f"{stem}.D")
+    N = _require_int(d.get("N"), f"{stem}.N")
+    k = _require_int(d.get("k"), f"{stem}.k")
     P_json_str = d["projectors"][0] if d["format"] == "projectors" else d["P0"]
 
     expected_keys = {(i, j) for i in range(k) for j in range(i + 1, D)}
-    if set(entries.keys()) != expected_keys:
-        raise AssertionError(
-            f"{stem}: key mismatch: missing={expected_keys - set(entries.keys())}, "
-            f"extra={set(entries.keys()) - expected_keys}"
-        )
+    _require(
+        set(entries.keys()) == expected_keys,
+        f"{stem}: key mismatch: missing={expected_keys - set(entries.keys())}, "
+        f"extra={set(entries.keys()) - expected_keys}",
+    )
 
     # 1. Exact symbolic comparison of every printed entry against shipped JSON
     mismatches = []
@@ -271,8 +306,8 @@ def verify_stem(stem: str, entries: dict[tuple[int, int], str], strict_check: bo
             diff = sp.simplify(diff)
         if diff != 0:
             mismatches.append((i, j, str(diff)))
-    if strict_check and mismatches:
-        raise AssertionError(f"{stem}: symbolic mismatch vs JSON at {mismatches[:3]}")
+    if strict_check:
+        _require(not mismatches, f"{stem}: symbolic mismatch vs JSON at {mismatches[:3]}")
 
     # 2. 256-bit Arb Schur-complement reconstruction and full matrix check
     h_ball = certify_sextic_root(d) if "minpoly" in d else None
@@ -284,14 +319,25 @@ def verify_stem(stem: str, entries: dict[tuple[int, int], str], strict_check: bo
     herm_err = max(abs(z).upper() for z in (P_app - adj(P_app)).entries())
     tr_err = abs(P_app.trace() - acb(k)).upper()
 
+    _require(
+        max_json_diff.is_finite() and idem_err.is_finite() and herm_err.is_finite() and tr_err.is_finite(),
+        f"{stem}: non-finite error bound encountered",
+    )
+
     tol = arb("1e-55")
     if strict_check:
-        assert max_json_diff < tol, f"{stem}: reconstructed matrix differs from JSON by {max_json_diff}"
-        assert idem_err < tol, f"{stem}: idempotency error {idem_err}"
-        assert herm_err < tol, f"{stem}: Hermiticity error {herm_err}"
-        assert tr_err < tol, f"{stem}: trace error {tr_err}"
-        assert all((P_app[i, j] - P_json[i, j]).contains(0) for i in range(D) for j in range(D))
-        assert all(z.contains(0) for z in (P_app * P_app - P_app).entries())
+        _require(max_json_diff < tol, f"{stem}: reconstructed matrix differs from JSON by {max_json_diff}")
+        _require(idem_err < tol, f"{stem}: idempotency error {idem_err}")
+        _require(herm_err < tol, f"{stem}: Hermiticity error {herm_err}")
+        _require(tr_err < tol, f"{stem}: trace error {tr_err}")
+        _require(
+            all((P_app[i, j] - P_json[i, j]).contains(0) for i in range(D) for j in range(D)),
+            f"{stem}: reconstructed matrix enclosure misses JSON entry",
+        )
+        _require(
+            all(z.contains(0) for z in (P_app * P_app - P_app).entries()),
+            f"{stem}: idempotency residual enclosure misses 0",
+        )
 
     return {
         "stem": stem,
@@ -305,10 +351,43 @@ def verify_stem(stem: str, entries: dict[tuple[int, int], str], strict_check: bo
     }
 
 
+def _run_hardening_negative_controls(stems: dict[str, dict[tuple[int, int], str]]) -> None:
+    """Negative controls verified active even under python3 -O."""
+    def must_reject(label: str, fn) -> None:
+        try:
+            fn()
+        except ValueError:
+            return
+        raise ValueError(f"Negative control failed to reject: {label}")
+
+    # 1. Regression negative control: reintroduce the v1.0.0 typo (197662720 -> 19766272) in H_7_31_3 (1,3)
+    corrupted = dict(stems["H_7_31_3"])
+    orig_13 = corrupted[(1, 3)]
+    _require("197662720" in orig_13, "Expected denominator 197662720 in H_7_31_3 (1,3)")
+    corrupted[(1, 3)] = orig_13.replace("197662720", "19766272", 1)
+    must_reject("strict H_7_31_3 typo rejection", lambda: verify_stem("H_7_31_3", corrupted, strict_check=True))
+    neg = verify_stem("H_7_31_3", corrupted, strict_check=False)
+    _require(neg["symbolic_mismatches"] == 1 and neg["idempotency_err"] > 0.1, f"Unexpected negative control metrics: {neg}")
+    print(
+        f"  [OK] negative control H_7_31_3 (1,3) typo caught: "
+        f"symbolic_mismatches={neg['symbolic_mismatches']}, idempotency_err={neg['idempotency_err']:.3f}",
+        flush=True,
+    )
+
+    # 2. Strict JSON and numeric validation negative controls
+    must_reject("JSON NaN constant", lambda: _loads_strict('{"D": NaN}'))
+    must_reject("JSON Infinity constant", lambda: _loads_strict('{"D": Infinity}'))
+    must_reject("JSON -Infinity constant", lambda: _loads_strict('{"D": -Infinity}'))
+    must_reject("bool where integer D expected", lambda: _require_int(True, "D"))
+    must_reject("bool literal in SymPy parser", lambda: parse_sympy_safe("True"))
+    must_reject("bool literal in Acb evaluator", lambda: eval_acb_safe("True"))
+    print("  [OK] negative controls NaN/Infinity/-Infinity/bool rejected under active runtime checks", flush=True)
+
+
 def main():
     ctx.prec, ctx.threads = 256, 1
     stems = parse_appendix_a(APPENDICES.read_text())
-    assert list(stems.keys()) == EXPECTED_STEMS, f"Expected stems {EXPECTED_STEMS}, got {list(stems.keys())}"
+    _require(list(stems.keys()) == EXPECTED_STEMS, f"Expected stems {EXPECTED_STEMS}, got {list(stems.keys())}")
 
     total_entries = 0
     for stem in EXPECTED_STEMS:
@@ -321,18 +400,7 @@ def main():
             flush=True,
         )
 
-    # Regression negative control: reintroduce the v1.0.0 typo (197662720 -> 19766272) in H_7_31_3 (1,3)
-    corrupted = dict(stems["H_7_31_3"])
-    orig_13 = corrupted[(1, 3)]
-    assert "197662720" in orig_13, "Expected denominator 197662720 in H_7_31_3 (1,3)"
-    corrupted[(1, 3)] = orig_13.replace("197662720", "19766272", 1)
-    neg = verify_stem("H_7_31_3", corrupted, strict_check=False)
-    assert neg["symbolic_mismatches"] == 1 and neg["idempotency_err"] > 0.1, neg
-    print(
-        f"  [OK] negative control H_7_31_3 (1,3) typo caught: "
-        f"symbolic_mismatches={neg['symbolic_mismatches']}, idempotency_err={neg['idempotency_err']:.3f}",
-        flush=True,
-    )
+    _run_hardening_negative_controls(stems)
     print(
         f"PASS Appendix A consistency: {len(EXPECTED_STEMS)}/7 sporadic stems "
         f"({total_entries} printed entries) match shipped JSON certificates exactly.",

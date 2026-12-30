@@ -1065,7 +1065,7 @@ def selftest():
             fourier['projectors'].append(M)
     x3 = dict(symbols={'x': "Symbol('x', real=True)"}, minpoly={'var': 'x', 'poly': 'x**2 - 3'})
     algebraic = dict(D=6, N=4, k=2, format='isometries', real_root='1.73205080756887',
-                     isometries=json.loads(json.dumps(tetra).replace('/sqrt(3)', '*x/3')), **x3)
+                     isometries=json.loads(json.dumps(tetra).replace('/sqrt(3)', '*x/3'), parse_constant=refuse_constant), **x3)
     cubic = copy.deepcopy(simplex)                       # x is the only real root of x^3 - 2, entries use x^3 = 2
     cubic.update(symbols={'x': 'REAL_ROOT', 's': 'sqrt(x)'}, minpoly={'var': 'x', 'poly': 'x**3 - 2'})
     cubic['projectors'][0][0][0] = 's**6/3'
@@ -1202,8 +1202,14 @@ def selftest():
         check_normals(6, W)
     neg('normal-identity', 'normal matrix with one entry moved by 2^-100', bent)
     neg('schema', 'cap missing normals (4,14,2)', lambda: cap(edit(h14, (['W_spec'], None))))
-    neg('schema', 'duplicate JSON key', lambda: json.loads('{"D":1,"D":2}', object_pairs_hook=unique_object))
+    neg('schema', 'duplicate JSON key', lambda: json.loads('{"D":1,"D":2}', object_pairs_hook=unique_object, parse_constant=refuse_constant))
     neg('schema', 'JSON NaN', lambda: json.loads('[NaN]', parse_constant=refuse_constant))
+    neg('schema', 'JSON Infinity', lambda: json.loads('[Infinity]', parse_constant=refuse_constant))
+    neg('schema', 'JSON -Infinity', lambda: json.loads('[-Infinity]', parse_constant=refuse_constant))
+    neg('schema', 'exact Boolean D', lambda: exact(edit(simplex, (['D'], True))))
+    neg('parser', 'V3 Boolean matrix entry', lambda: exact(edit(simplex, (['projectors', 0, 0, 0], True))))
+    neg('schema', 'cap NaN coordinate', lambda: cap(edit(std, (['coords', 0], float('nan')))))
+    neg('schema', 'cap Infinity coordinate', lambda: cap(edit(std, (['coords', 0], float('inf')))))
 
     bad = 0
     print(f'=== {VERSION}: positive controls ===')

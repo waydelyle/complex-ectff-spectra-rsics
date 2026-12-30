@@ -15,6 +15,7 @@ import os
 for _k in ('VECLIB_MAXIMUM_THREADS', 'OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS'):
     os.environ[_k] = '1'
 import argparse
+import copy
 import json
 import sys
 import time
@@ -29,9 +30,74 @@ CERTS = Path(__file__).resolve().parent.parent / 'certificates' / 'cap_reduced'
 FILES = ('5_23_2_c3.json', '7_47_3_varw.json', '6_36_2_wh.json', '8_64_3_wh.json')
 
 
+def _require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise ValueError(msg)
+
+
+def _reject_json_constant(val: str) -> None:
+    raise ValueError(f'Non-standard JSON numeric constant rejected: {val!r}')
+
+
+def _unique_object(items):
+    _require(len(dict(items)) == len(items), 'duplicate JSON key')
+    return dict(items)
+
+
+def _loads_strict(text: str):
+    return json.loads(text, object_pairs_hook=_unique_object, parse_constant=_reject_json_constant)
+
+
+def _require_int(val, name: str) -> int:
+    if isinstance(val, bool) or not isinstance(val, int):
+        raise ValueError(f'Expected integer for {name}, got {type(val).__name__}: {val!r}')
+    return val
+
+
+def _validate_cert(cert) -> tuple[int, int, int]:
+    _require(isinstance(cert, dict), 'certificate must be a JSON object')
+    d = _require_int(cert.get('D'), 'D')
+    n = _require_int(cert.get('N'), 'N')
+    k = _require_int(cert.get('k'), 'k')
+    coords = cert.get('coords')
+    _require(isinstance(coords, list), 'coords must be a list')
+    for idx, z in enumerate(coords):
+        _require_int(z, f'coords[{idx}]')
+    if d in (5, 7):
+        pivots = cert.get('pivots')
+        _require(isinstance(pivots, list), 'pivots must be a list')
+        for r_idx, row in enumerate(pivots):
+            _require(isinstance(row, list), f'pivots[{r_idx}] must be a list')
+            for c_idx, val in enumerate(row):
+                _require_int(val, f'pivots[{r_idx}][{c_idx}]')
+        omit = cert.get('omit')
+        _require(isinstance(omit, list), 'omit must be a list')
+        for idx, val in enumerate(omit):
+            _require_int(val, f'omit[{idx}]')
+        if d == 5:
+            swap = cert.get('swap')
+            _require(isinstance(swap, list), 'swap must be a list')
+            for r_idx, row in enumerate(swap):
+                _require(isinstance(row, list), f'swap[{r_idx}] must be a list')
+                for c_idx, val in enumerate(row):
+                    _require_int(val, f'swap[{r_idx}][{c_idx}]')
+        else:
+            _require_int(cert.get('tan_half'), 'tan_half')
+    elif d in (6, 8):
+        basis = cert.get('basis')
+        _require(isinstance(basis, list), 'basis must be a list')
+        for r_idx, row in enumerate(basis):
+            _require(isinstance(row, list), f'basis[{r_idx}] must be a list')
+            for c_idx, val in enumerate(row):
+                _require_int(val, f'basis[{r_idx}][{c_idx}]')
+    else:
+        raise ValueError(f'Unsupported dimension D={d}')
+    return d, n, k
+
+
 def demand(ok, text):
     if not ok:
-        raise SystemExit('AUDIT FAILURE: ' + text)
+        raise ValueError('AUDIT FAILURE: ' + text)
 
 
 def cis(num, den):
@@ -107,7 +173,7 @@ def matrix_max(M):
 
 def reals(cert):
     q = arb(2) ** 160
-    return [arb(int(z)) / q for z in cert['coords']]
+    return [arb(_require_int(z, 'coords')) / q for z in cert['coords']]
 
 
 def graph_plane(d, k, pivots, chunk):
@@ -180,7 +246,7 @@ def frame_7_47(cert):
     P = [projector(graph_plane(7, 3, cert['pivots'][b], x[24 * b:24 * b + 24])) for b in range(47)]
     a, b = x[1128], x[1129]
     s = arb(2) / 7
-    angle = 2 * (arb(int(cert['tan_half'])) / arb(2) ** 160).atan()    # tan half angle, recovered as an angle
+    angle = 2 * (arb(_require_int(cert['tan_half'], 'tan_half')) / arb(2) ** 160).atan()    # tan half angle, recovered as an angle
     W1, W2 = acb_mat(7, 7), acb_mat(7, 7)
     for j in range(3):
         th = angle + 2 * arb.pi() * j / 3
@@ -306,15 +372,15 @@ def completion_diagnostic(cert, P):
         columns.append(np.concatenate([inc, M.real.ravel(), M.imag.ravel()]))
     sv = np.linalg.svd(np.array(columns).T, compute_uv=False)
     sk = np.linalg.eigvalsh(K)
+    demand(bool(np.isfinite(Q).all()) and bool(np.isfinite(sv).all()) and bool(np.isfinite(sk).all()), 'non finite diagnostic')
     demand(sv[-1] > 1e-3 and sk[0] > 1e-3, 'completion map must be injective')
     return omitted, dict(unknown_pair_classes=len(omitted), omitted_pairs=sum(map(len, omitted)),
                          completion_sigma_min=f'{sv[-1]:.6g}', K_eigenvalue_min=f'{sk[0]:.6g}')
 
 
-def audit(name):
+def audit_cert(cert, name):
     start = time.time()
-    cert = json.loads((CERTS / name).read_text())
-    d, n, k = cert['D'], cert['N'], cert['k']
+    d, n, k = _validate_cert(cert)
     if d == 5:
         P, W, extra = frame_5_23(cert)
     elif d == 7:
@@ -369,11 +435,46 @@ def audit(name):
                 limit=LIMIT, seconds=round(time.time() - start, 2), verdict='PASS')
 
 
+def audit(name):
+    cert = _loads_strict((CERTS / name).read_text())
+    return audit_cert(cert, name)
+
+
+def selftest():
+    base = _loads_strict((CERTS / '6_36_2_wh.json').read_text())
+
+    def must_reject(label, fn):
+        try:
+            fn()
+        except ValueError as exc:
+            print(f'audit negative {label} REJECT {exc}', flush=True)
+            return
+        raise RuntimeError(f'audit corruption accepted: {label}')
+
+    must_reject('JSON NaN', lambda: _loads_strict('{"D": NaN}'))
+    must_reject('JSON Infinity', lambda: _loads_strict('{"D": Infinity}'))
+    must_reject('JSON -Infinity', lambda: _loads_strict('{"D": -Infinity}'))
+    bad_bool_d = copy.deepcopy(base)
+    bad_bool_d['D'] = True
+    must_reject('bool D', lambda: audit_cert(bad_bool_d, 'bad_bool_d'))
+    bad_bool_c = copy.deepcopy(base)
+    bad_bool_c['coords'][0] = True
+    must_reject('bool coord', lambda: audit_cert(bad_bool_c, 'bad_bool_c'))
+    bad_shifted = copy.deepcopy(base)
+    bad_shifted['coords'][0] += 2 ** 120
+    must_reject('corrupted coordinate', lambda: audit_cert(bad_shifted, 'bad_shifted'))
+    print('ALL AUDIT CONTROLS PASS', flush=True)
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--threads', type=int, choices=[1], default=1)
-    ap.parse_args()
+    ap.add_argument('--selftest', action='store_true')
+    args = ap.parse_args()
     ctx.prec, ctx.threads = 256, 1
+    if args.selftest:
+        selftest()
+        sys.exit(0)
     rows = [audit(f) for f in FILES]
     for r in rows:
         print(json.dumps(r))
