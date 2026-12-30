@@ -1,0 +1,67 @@
+{
+  "title": "Four Complete Complex ECTFF Existence Spectra, Two Open Non-Half-Rank r-SICs, Infinite Complex Families, and 245 Krawczyk-Certified Proofs",
+  "author": {
+    "name": "Wayde Lyle",
+    "affiliation": "Independent (Isle of Man)",
+    "orcid": "0009-0002-3379-4540",
+    "github": "waydelyle"
+  },
+  "prior_art_status": "0 census triples; Theorem 5 anticipated at rank 1",
+  "metrics": {
+    "distinct_census_triples_total": 178,
+    "distinct_census_strictly_complex": 117,
+    "distinct_census_low_n_complex": 61,
+    "census_disjoint_breakdown": {
+      "baseline_dyadic_upgraded_cap256": 37,
+      "ordinary_cap256_new_triples": 125,
+      "exact_only_higher_dimension_triples": 8,
+      "complex_existence_open_real_cohn_cells_cap256": 4,
+      "symmetry_reduced_cap256_triples": 4,
+      "exact_upgrades_of_cap_triples_not_double_counted": 15
+    },
+    "total_cap256_certificates": 245,
+    "ordinary_cap256_certificates": {
+      "total": 241,
+      "standard_mode": 233,
+      "high_mode": 8,
+      "supplementary_low_n_and_anchor_certificates": 74
+    },
+    "symmetry_reduced_cap256_certificates": 4,
+    "exact_symbolic_certificates": {
+      "total_files": 36,
+      "census_algebraic_triples": 23,
+      "census_strictly_complex_exact_triples": 8,
+      "alternate_witness_files": 3,
+      "control_witness_files": 2,
+      "small_spectrum_witness_files": 8
+    },
+    "complete_existence_spectra": {
+      "count": 4,
+      "spectra": [
+        "(5,N,2)",
+        "(6,N,3)",
+        "(7,N,3)",
+        "(8,N,4)"
+      ],
+      "total_cardinalities_tested": 170,
+      "feasible_certified": 164,
+      "proved_impossible": 6
+    },
+    "non_half_rank_rsics_certified": [
+      "(6,36,2)",
+      "(8,64,3)"
+    ],
+    "infinite_exact_algebraic_families": [
+      "F1: (2l, 2l^2+1, l)",
+      "F2: (2l, 2l^2+2, l)",
+      "F3: (2^d, d*2^d+1, 2^(d-1)) and (2^d, d*2^d+2, 2^(d-1))"
+    ],
+    "edf_mub_family": "(m*l, m*(m-1)*l^2+1, l) for m >= 2 (strictly complex for m >= 3)",
+    "higher_rank_codimension_1_obstruction": "odd D >= 5, 2 <= k <= D-2 over R, C, H (rank 1 already known: van den Berg, Kobayashi, Fickus-Jasper-Mixon)"
+  },
+  "related_work_self_overlap": {
+    "real_grassmannian_packings_doi": "10.5281/zenodo.25779545",
+    "shared_triples_with_census": 0,
+    "real_grassmannian_packings_cells": 90
+  }
+}

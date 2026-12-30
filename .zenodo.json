@@ -1,0 +1,58 @@
+{
+  "title": "Four Complete Complex ECTFF Existence Spectra, Two Open Non-Half-Rank r-SICs, Infinite Complex Families, and 245 Krawczyk-Certified Proofs",
+  "upload_type": "dataset",
+  "version": "v1.0.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Lyle, Wayde",
+      "affiliation": "Independent (Isle of Man)",
+      "orcid": "0009-0002-3379-4540"
+    }
+  ],
+  "description": "Complete complex equichordal tight fusion frame (ECTFF) existence spectra for (5,N,2), (6,N,3), (7,N,3), and (8,N,4); unconditional 256-bit Arb Krawczyk proofs of two non-half-rank r-SICs ECTFF_C(6,36,2) and ECTFF_C(8,64,3) outside admissible divisibility ranks; three infinite exact complex algebraic families (F1, F2, F3) and an external-difference-family / MUB construction; higher-rank (2 <= k <= D-2, odd D >= 5) codimension-one nonexistence over R, C, H extending known rank-one results; a deduplicated census of 178 certified complex triples (117 strictly complex, 61 low-N complex existence including four open real Grassmannian table cells where real tightness remains open, 23 exact algebraic); 245 256-bit Arb Krawczyk CAP certificates, 36 exact symbolic certificates, and portable verification scripts with 77 hostile controls.",
+  "keywords": [
+    "equichordal tight fusion frames",
+    "Grassmannian packings",
+    "r-SIC",
+    "SIC-POVM",
+    "Krawczyk method",
+    "computer-assisted proof",
+    "Arb ball arithmetic",
+    "mutually unbiased bases",
+    "external difference families",
+    "alpha-labellings"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25779545",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24910517",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25573035",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.acha.2024.101720",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2605.28738",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2610.05302",
+      "relation": "cites",
+      "scheme": "arxiv"
+    }
+  ]
+}

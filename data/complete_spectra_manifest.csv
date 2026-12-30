@@ -1,0 +1,171 @@
+spectrum,D,N,k,status,cert_kind,cert_path,tau,d_c2,kappa_or_exact,second_cert_path,notes
+"(5,N,2)",5,2,2,IMPOSSIBLE,,,,,,,"Nk = 4 < D = 5, so the sum of projectors cannot have full rank"
+"(5,N,2)",5,3,2,IMPOSSIBLE,,,,,,,Naimark complement would need rank 2 subspaces in dimension 1
+"(5,N,2)",5,4,2,CERTIFIED,exact,certificates/exact/5_4_2.json,2/5,8/5,exact,,previously known or elementary case; independently certified here
+"(5,N,2)",5,5,2,CERTIFIED,cap256,certificates/cap_ordinary/5_5_2.json,1/2,3/2,6.5511e-12,,previously known or elementary case; independently certified here
+"(5,N,2)",5,6,2,CERTIFIED,cap256,certificates/cap_ordinary/5_6_2.json,14/25,36/25,1.6839e-11,,previously known or elementary case; independently certified here
+"(5,N,2)",5,7,2,CERTIFIED,cap256,certificates/cap_ordinary/5_7_2.json,3/5,7/5,2.8034e-11,,previously known or elementary case; independently certified here
+"(5,N,2)",5,8,2,CERTIFIED,cap256,certificates/cap_ordinary/5_8_2.json,22/35,48/35,3.4137e-11,,previously known or elementary case; independently certified here
+"(5,N,2)",5,9,2,CERTIFIED,cap256,certificates/cap_ordinary/5_9_2.json,13/20,27/20,5.6797e-11,,previously known or elementary case; independently certified here
+"(5,N,2)",5,10,2,CERTIFIED,cap256,certificates/cap_ordinary/5_10_2.json,2/3,4/3,1.1031e-10,,previously known or elementary case; independently certified here
+"(5,N,2)",5,11,2,CERTIFIED,cap256,certificates/cap_ordinary/5_11_2.json,17/25,33/25,1.2820e-09,,previously known or elementary case; independently certified here
+"(5,N,2)",5,12,2,CERTIFIED,cap256,certificates/cap_ordinary/5_12_2.txt,38/55,72/55,5.5471e-10,,census triple; see data/master_catalog.csv
+"(5,N,2)",5,13,2,CERTIFIED,exact,certificates/exact/D_5_13_2.json,7/10,13/10,exact,certificates/cap_ordinary/5_13_2.json,census triple; see data/master_catalog.csv
+"(5,N,2)",5,14,2,CERTIFIED,cap256,certificates/cap_ordinary/5_14_2.json,46/65,84/65,2.2638e-09,,census triple; see data/master_catalog.csv
+"(5,N,2)",5,15,2,CERTIFIED,cap256,certificates/cap_ordinary/5_15_2.json,5/7,9/7,1.2204e-09,,census triple; see data/master_catalog.csv
+"(5,N,2)",5,16,2,CERTIFIED,cap256,certificates/cap_ordinary/5_16_2.txt,18/25,32/25,1.3596e-09,,census triple; see data/master_catalog.csv
+"(5,N,2)",5,17,2,CERTIFIED,cap256,certificates/cap_ordinary/5_17_2.txt,29/40,51/40,5.7119e-09,,census triple; see data/master_catalog.csv
+"(5,N,2)",5,18,2,CERTIFIED,cap256,certificates/cap_ordinary/5_18_2.txt,62/85,108/85,1.6790e-08,,census triple; see data/master_catalog.csv
+"(5,N,2)",5,19,2,CERTIFIED,cap256,certificates/cap_ordinary/5_19_2.txt,11/15,19/15,1.0038e-08,,census triple; see data/master_catalog.csv
+"(5,N,2)",5,20,2,CERTIFIED,cap256,certificates/cap_ordinary/5_20_2.txt,14/19,24/19,1.4830e-07,,census triple; see data/master_catalog.csv
+"(5,N,2)",5,21,2,CERTIFIED,cap256,certificates/cap_ordinary/5_21_2.txt,37/50,63/50,4.6868e-07,,census triple; see data/master_catalog.csv
+"(5,N,2)",5,22,2,CERTIFIED,cap256,certificates/cap_ordinary/5_22_2.txt,26/35,44/35,3.0592e-06,,census triple; see data/master_catalog.csv
+"(5,N,2)",5,23,2,CERTIFIED,sym_cap256,certificates/cap_reduced/5_23_2_c3.json,41/55,69/55,2.5325e-13,,census triple; see data/master_catalog.csv
+"(5,N,2)",5,24,2,IMPOSSIBLE,,,,,,,"one missing Hermitian direction W would satisfy W^2 = I/D and tr W = 0, impossible for odd D"
+"(5,N,2)",5,25,2,CERTIFIED,cap256,certificates/cap_ordinary/5_25_2.json,3/4,5/4,1.5808e-07,,previously known or elementary case; independently certified here
+"(6,N,3)",6,2,3,CERTIFIED,exact,certificates/exact/6_2_3.json,0,3,exact,,previously known or elementary case; independently certified here
+"(6,N,3)",6,3,3,CERTIFIED,exact,certificates/exact/6_3_3.json,3/4,9/4,exact,,previously known or elementary case; independently certified here
+"(6,N,3)",6,4,3,CERTIFIED,exact,certificates/exact/6_4_3.json,1,2,exact,,previously known or elementary case; independently certified here
+"(6,N,3)",6,5,3,CERTIFIED,cap256,certificates/cap_ordinary/6_5_3.json,9/8,15/8,3.7889e-11,,previously known or elementary case; independently certified here
+"(6,N,3)",6,6,3,CERTIFIED,cap256,certificates/cap_ordinary/6_6_3.json,6/5,9/5,8.1932e-11,,previously known or elementary case; independently certified here
+"(6,N,3)",6,7,3,CERTIFIED,cap256,certificates/cap_ordinary/6_7_3.json,5/4,7/4,1.9359e-10,,previously known or elementary case; independently certified here
+"(6,N,3)",6,8,3,CERTIFIED,cap256,certificates/cap_ordinary/6_8_3.json,9/7,12/7,1.9764e-10,,previously known or elementary case; independently certified here
+"(6,N,3)",6,9,3,CERTIFIED,cap256,certificates/cap_ordinary/6_9_3.json,21/16,27/16,6.1422e-10,,previously known or elementary case; independently certified here
+"(6,N,3)",6,10,3,CERTIFIED,cap256,certificates/cap_ordinary/6_10_3.json,4/3,5/3,4.1308e-10,,previously known or elementary case; independently certified here
+"(6,N,3)",6,11,3,CERTIFIED,cap256,certificates/cap_ordinary/6_11_3.json,27/20,33/20,1.5044e-09,,previously known or elementary case; independently certified here
+"(6,N,3)",6,12,3,CERTIFIED,cap256,certificates/cap_ordinary/6_12_3.json,15/11,18/11,2.0132e-09,,previously known or elementary case; independently certified here
+"(6,N,3)",6,13,3,CERTIFIED,cap256,certificates/cap_ordinary/6_13_3.json,11/8,13/8,2.1695e-09,,previously known or elementary case; independently certified here
+"(6,N,3)",6,14,3,CERTIFIED,cap256,certificates/cap_ordinary/6_14_3.json,18/13,21/13,4.2983e-09,,previously known or elementary case; independently certified here
+"(6,N,3)",6,15,3,CERTIFIED,cap256,certificates/cap_ordinary/6_15_3.json,39/28,45/28,5.9477e-09,,previously known or elementary case; independently certified here
+"(6,N,3)",6,16,3,CERTIFIED,cap256,certificates/cap_ordinary/6_16_3.json,7/5,8/5,5.2181e-09,,previously known or elementary case; independently certified here
+"(6,N,3)",6,17,3,CERTIFIED,cap256,certificates/cap_ordinary/6_17_3.json,45/32,51/32,1.8037e-08,,previously known or elementary case; independently certified here
+"(6,N,3)",6,18,3,CERTIFIED,exact,certificates/exact/H_6_18_3.json,24/17,27/17,exact,certificates/cap_ordinary/6_18_3.txt,census triple; see data/master_catalog.csv
+"(6,N,3)",6,19,3,CERTIFIED,cap256,certificates/cap_ordinary/6_19_3.json,17/12,19/12,4.4449e-08,,previously known or elementary case; independently certified here
+"(6,N,3)",6,20,3,CERTIFIED,exact,certificates/exact/F2_6_20_3.json,27/19,30/19,exact,certificates/cap_ordinary/6_20_3.txt,census triple; see data/master_catalog.csv
+"(6,N,3)",6,21,3,CERTIFIED,exact,certificates/exact/H_6_21_3.json,57/40,63/40,exact,certificates/cap_ordinary/6_21_3.txt,census triple; see data/master_catalog.csv
+"(6,N,3)",6,22,3,CERTIFIED,cap256,certificates/cap_ordinary/6_22_3.txt,10/7,11/7,8.0223e-08,,census triple; see data/master_catalog.csv
+"(6,N,3)",6,23,3,CERTIFIED,cap256,certificates/cap_ordinary/6_23_3.txt,63/44,69/44,2.5361e-07,,census triple; see data/master_catalog.csv
+"(6,N,3)",6,24,3,CERTIFIED,cap256,certificates/cap_ordinary/6_24_3.txt,33/23,36/23,7.1939e-07,,census triple; see data/master_catalog.csv
+"(6,N,3)",6,25,3,CERTIFIED,exact,certificates/exact/H_6_25_3.json,23/16,25/16,exact,certificates/cap_ordinary/6_25_3.txt,census triple; see data/master_catalog.csv
+"(6,N,3)",6,26,3,CERTIFIED,exact,certificates/exact/B_6_26_3.json,36/25,39/25,exact,certificates/cap_ordinary/6_26_3.txt,census triple; see data/master_catalog.csv
+"(6,N,3)",6,27,3,CERTIFIED,cap256,certificates/cap_ordinary/6_27_3.txt,75/52,81/52,1.9035e-07,,census triple; see data/master_catalog.csv
+"(6,N,3)",6,28,3,CERTIFIED,cap256,certificates/cap_ordinary/6_28_3.txt,13/9,14/9,3.7370e-07,,census triple; see data/master_catalog.csv
+"(6,N,3)",6,29,3,CERTIFIED,cap256,certificates/cap_ordinary/6_29_3.txt,81/56,87/56,7.4671e-07,,census triple; see data/master_catalog.csv
+"(6,N,3)",6,30,3,CERTIFIED,cap256,certificates/cap_ordinary/6_30_3.txt,42/29,45/29,4.9999e-07,,census triple; see data/master_catalog.csv
+"(6,N,3)",6,31,3,CERTIFIED,cap256,certificates/cap_ordinary/6_31_3.json,29/20,31/20,6.1548e-07,,previously known or elementary case; independently certified here
+"(6,N,3)",6,32,3,CERTIFIED,exact,certificates/exact/B_6_32_3.json,45/31,48/31,exact,certificates/cap_ordinary/6_32_3.txt,census triple; see data/master_catalog.csv
+"(6,N,3)",6,33,3,CERTIFIED,cap256,certificates/cap_ordinary/6_33_3.txt,93/64,99/64,2.1308e-06,,census triple; see data/master_catalog.csv
+"(6,N,3)",6,34,3,CERTIFIED,cap256,certificates/cap_ordinary/6_34_3.txt,16/11,17/11,1.0058e-05,,census triple; see data/master_catalog.csv
+"(6,N,3)",6,35,3,CERTIFIED,cap256,certificates/cap_ordinary/6_35_3.txt,99/68,105/68,5.0481e-05,,census triple; see data/master_catalog.csv
+"(6,N,3)",6,36,3,CERTIFIED,cap256,certificates/cap_ordinary/6_36_3.json,51/35,54/35,1.4703e-06,,previously known or elementary case; independently certified here
+"(7,N,3)",7,2,3,IMPOSSIBLE,,,,,,,"Nk = 6 < D = 7, so the sum of projectors cannot have full rank"
+"(7,N,3)",7,3,3,IMPOSSIBLE,,,,,,,Naimark complement would need rank 3 subspaces in dimension 2
+"(7,N,3)",7,4,3,CERTIFIED,exact,certificates/exact/7_4_3.json,5/7,16/7,exact,,previously known or elementary case; independently certified here
+"(7,N,3)",7,5,3,CERTIFIED,cap256,certificates/cap_ordinary/7_5_3.json,6/7,15/7,4.6923e-11,,previously known or elementary case; independently certified here
+"(7,N,3)",7,6,3,CERTIFIED,cap256,certificates/cap_ordinary/7_6_3.json,33/35,72/35,4.0539e-11,,previously known or elementary case; independently certified here
+"(7,N,3)",7,7,3,CERTIFIED,cap256,certificates/cap_ordinary/7_7_3.json,1,2,5.6934e-10,,previously known or elementary case; independently certified here
+"(7,N,3)",7,8,3,CERTIFIED,cap256,certificates/cap_ordinary/7_8_3.json,51/49,96/49,4.8444e-10,,previously known or elementary case; independently certified here
+"(7,N,3)",7,9,3,CERTIFIED,cap256,certificates/cap_ordinary/7_9_3.json,15/14,27/14,3.0031e-10,,previously known or elementary case; independently certified here
+"(7,N,3)",7,10,3,CERTIFIED,cap256,certificates/cap_ordinary/7_10_3.json,23/21,40/21,1.4512e-09,,previously known or elementary case; independently certified here
+"(7,N,3)",7,11,3,CERTIFIED,cap256,certificates/cap_ordinary/7_11_3.json,39/35,66/35,3.5040e-10,,previously known or elementary case; independently certified here
+"(7,N,3)",7,12,3,CERTIFIED,cap256,certificates/cap_ordinary/7_12_3.json,87/77,144/77,5.5547e-09,,previously known or elementary case; independently certified here
+"(7,N,3)",7,13,3,CERTIFIED,cap256,certificates/cap_ordinary/7_13_3.json,8/7,13/7,1.4746e-09,,previously known or elementary case; independently certified here
+"(7,N,3)",7,14,3,CERTIFIED,cap256,certificates/cap_ordinary/7_14_3.json,15/13,24/13,1.8482e-09,,previously known or elementary case; independently certified here
+"(7,N,3)",7,15,3,CERTIFIED,cap256,certificates/cap_ordinary/7_15_3.json,57/49,90/49,3.7907e-09,,previously known or elementary case; independently certified here
+"(7,N,3)",7,16,3,CERTIFIED,cap256,certificates/cap_ordinary/7_16_3.json,41/35,64/35,3.5786e-09,,previously known or elementary case; independently certified here
+"(7,N,3)",7,17,3,CERTIFIED,cap256,certificates/cap_ordinary/7_17_3.json,33/28,51/28,4.1511e-09,,previously known or elementary case; independently certified here
+"(7,N,3)",7,18,3,CERTIFIED,cap256,certificates/cap_ordinary/7_18_3.json,141/119,216/119,4.3945e-09,,previously known or elementary case; independently certified here
+"(7,N,3)",7,19,3,CERTIFIED,cap256,certificates/cap_ordinary/7_19_3.json,25/21,38/21,9.6736e-09,,previously known or elementary case; independently certified here
+"(7,N,3)",7,20,3,CERTIFIED,cap256,certificates/cap_ordinary/7_20_3.json,159/133,240/133,1.4435e-08,,previously known or elementary case; independently certified here
+"(7,N,3)",7,21,3,CERTIFIED,cap256,certificates/cap_ordinary/7_21_3.json,6/5,9/5,2.0037e-08,,previously known or elementary case; independently certified here
+"(7,N,3)",7,22,3,CERTIFIED,cap256,certificates/cap_ordinary/7_22_3.json,59/49,88/49,2.4313e-08,,previously known or elementary case; independently certified here
+"(7,N,3)",7,23,3,CERTIFIED,cap256,certificates/cap_ordinary/7_23_3.json,93/77,138/77,2.1790e-08,,previously known or elementary case; independently certified here
+"(7,N,3)",7,24,3,CERTIFIED,cap256,certificates/cap_ordinary/7_24_3.json,195/161,288/161,4.9040e-08,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,25,3,CERTIFIED,cap256,certificates/cap_ordinary/7_25_3.json,17/14,25/14,2.7084e-08,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,26,3,CERTIFIED,cap256,certificates/cap_ordinary/7_26_3.json,213/175,312/175,5.7744e-08,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,27,3,CERTIFIED,cap256,certificates/cap_ordinary/7_27_3.json,111/91,162/91,8.9634e-08,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,28,3,CERTIFIED,cap256,certificates/cap_ordinary/7_28_3.json,11/9,16/9,1.3330e-07,,previously known or elementary case; independently certified here
+"(7,N,3)",7,29,3,CERTIFIED,exact,certificates/exact/H_7_29_3.json,60/49,87/49,exact,certificates/cap_ordinary/7_29_3.json,census triple; see data/master_catalog.csv
+"(7,N,3)",7,30,3,CERTIFIED,cap256,certificates/cap_ordinary/7_30_3.json,249/203,360/203,2.0357e-07,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,31,3,CERTIFIED,exact,certificates/exact/H_7_31_3.json,43/35,62/35,exact,certificates/cap_ordinary/7_31_3.json,census triple; see data/master_catalog.csv
+"(7,N,3)",7,32,3,CERTIFIED,cap256,certificates/cap_ordinary/7_32_3.json,267/217,384/217,1.7739e-07,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,33,3,CERTIFIED,cap256,certificates/cap_ordinary/7_33_3.json,69/56,99/56,2.3215e-07,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,34,3,CERTIFIED,cap256,certificates/cap_ordinary/7_34_3.json,95/77,136/77,5.0237e-07,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,35,3,CERTIFIED,cap256,certificates/cap_ordinary/7_35_3.json,21/17,30/17,3.8407e-07,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,36,3,CERTIFIED,cap256,certificates/cap_ordinary/7_36_3.json,303/245,432/245,3.6166e-07,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,37,3,CERTIFIED,cap256,certificates/cap_ordinary/7_37_3.json,26/21,37/21,3.6295e-07,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,38,3,CERTIFIED,cap256,certificates/cap_ordinary/7_38_3.json,321/259,456/259,3.4932e-07,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,39,3,CERTIFIED,cap256,certificates/cap_ordinary/7_39_3.json,165/133,234/133,9.0390e-07,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,40,3,CERTIFIED,cap256,certificates/cap_ordinary/7_40_3.json,113/91,160/91,1.5649e-06,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,41,3,CERTIFIED,cap256,certificates/cap_ordinary/7_41_3.json,87/70,123/70,1.2815e-06,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,42,3,CERTIFIED,cap256,certificates/cap_ordinary/7_42_3.json,51/41,72/41,1.4785e-06,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,43,3,CERTIFIED,cap256,certificates/cap_ordinary/7_43_3.json,61/49,86/49,2.6114e-06,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,44,3,CERTIFIED,cap256,certificates/cap_ordinary/7_44_3.json,375/301,528/301,3.2140e-06,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,45,3,CERTIFIED,cap256,certificates/cap_ordinary/7_45_3.json,96/77,135/77,5.8075e-06,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,46,3,CERTIFIED,cap256,certificates/cap_ordinary/7_46_3.json,131/105,184/105,2.2972e-05,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,47,3,CERTIFIED,sym_cap256,certificates/cap_reduced/7_47_3_varw.json,201/161,282/161,1.6950e-10,,census triple; see data/master_catalog.csv
+"(7,N,3)",7,48,3,IMPOSSIBLE,,,,,,,"one missing Hermitian direction W would satisfy W^2 = I/D and tr W = 0, impossible for odd D"
+"(7,N,3)",7,49,3,CERTIFIED,cap256,certificates/cap_ordinary/7_49_3.json,5/4,7/4,7.7796e-05,,previously known or elementary case; independently certified here
+"(8,N,4)",8,2,4,CERTIFIED,exact,certificates/exact/8_2_4.json,0,4,exact,,previously known or elementary case; independently certified here
+"(8,N,4)",8,3,4,CERTIFIED,exact,certificates/exact/8_3_4.json,1,3,exact,,previously known or elementary case; independently certified here
+"(8,N,4)",8,4,4,CERTIFIED,exact,certificates/exact/8_4_4.json,4/3,8/3,exact,,previously known or elementary case; independently certified here
+"(8,N,4)",8,5,4,CERTIFIED,cap256,certificates/cap_ordinary/8_5_4.json,3/2,5/2,1.1881e-10,,previously known or elementary case; independently certified here
+"(8,N,4)",8,6,4,CERTIFIED,cap256,certificates/cap_ordinary/8_6_4.json,8/5,12/5,1.8236e-10,,previously known or elementary case; independently certified here
+"(8,N,4)",8,7,4,CERTIFIED,cap256,certificates/cap_ordinary/8_7_4.json,5/3,7/3,5.7790e-10,,previously known or elementary case; independently certified here
+"(8,N,4)",8,8,4,CERTIFIED,cap256,certificates/cap_ordinary/8_8_4.json,12/7,16/7,5.4135e-10,,previously known or elementary case; independently certified here
+"(8,N,4)",8,9,4,CERTIFIED,cap256,certificates/cap_ordinary/8_9_4.json,7/4,9/4,9.0999e-10,,previously known or elementary case; independently certified here
+"(8,N,4)",8,10,4,CERTIFIED,cap256,certificates/cap_ordinary/8_10_4.json,16/9,20/9,1.3238e-09,,previously known or elementary case; independently certified here
+"(8,N,4)",8,11,4,CERTIFIED,cap256,certificates/cap_ordinary/8_11_4.json,9/5,11/5,2.8064e-09,,previously known or elementary case; independently certified here
+"(8,N,4)",8,12,4,CERTIFIED,cap256,certificates/cap_ordinary/8_12_4.json,20/11,24/11,1.6706e-09,,previously known or elementary case; independently certified here
+"(8,N,4)",8,13,4,CERTIFIED,cap256,certificates/cap_ordinary/8_13_4.json,11/6,13/6,3.0874e-09,,previously known or elementary case; independently certified here
+"(8,N,4)",8,14,4,CERTIFIED,cap256,certificates/cap_ordinary/8_14_4.json,24/13,28/13,3.2946e-09,,previously known or elementary case; independently certified here
+"(8,N,4)",8,15,4,CERTIFIED,cap256,certificates/cap_ordinary/8_15_4.json,13/7,15/7,8.7424e-09,,previously known or elementary case; independently certified here
+"(8,N,4)",8,16,4,CERTIFIED,cap256,certificates/cap_ordinary/8_16_4.json,28/15,32/15,1.5902e-08,,previously known or elementary case; independently certified here
+"(8,N,4)",8,17,4,CERTIFIED,cap256,certificates/cap_ordinary/8_17_4.json,15/8,17/8,2.5504e-08,,previously known or elementary case; independently certified here
+"(8,N,4)",8,18,4,CERTIFIED,cap256,certificates/cap_ordinary/8_18_4.json,32/17,36/17,4.7681e-08,,previously known or elementary case; independently certified here
+"(8,N,4)",8,19,4,CERTIFIED,cap256,certificates/cap_ordinary/8_19_4.json,17/9,19/9,2.1240e-08,,previously known or elementary case; independently certified here
+"(8,N,4)",8,20,4,CERTIFIED,cap256,certificates/cap_ordinary/8_20_4.json,36/19,40/19,3.0218e-08,,previously known or elementary case; independently certified here
+"(8,N,4)",8,21,4,CERTIFIED,cap256,certificates/cap_ordinary/8_21_4.json,19/10,21/10,3.3953e-08,,previously known or elementary case; independently certified here
+"(8,N,4)",8,22,4,CERTIFIED,cap256,certificates/cap_ordinary/8_22_4.json,40/21,44/21,5.3481e-08,,previously known or elementary case; independently certified here
+"(8,N,4)",8,23,4,CERTIFIED,cap256,certificates/cap_ordinary/8_23_4.json,21/11,23/11,5.7480e-08,,previously known or elementary case; independently certified here
+"(8,N,4)",8,24,4,CERTIFIED,cap256,certificates/cap_ordinary/8_24_4.json,44/23,48/23,1.2933e-07,,previously known or elementary case; independently certified here
+"(8,N,4)",8,25,4,CERTIFIED,exact,certificates/exact/F3_8_25_4.json,23/12,25/12,exact,certificates/cap_ordinary/8_25_4.json,previously known or elementary case; independently certified here
+"(8,N,4)",8,26,4,CERTIFIED,cap256,certificates/cap_ordinary/8_26_4.json,48/25,52/25,1.4057e-07,,previously known or elementary case; independently certified here
+"(8,N,4)",8,27,4,CERTIFIED,cap256,certificates/cap_ordinary/8_27_4.json,25/13,27/13,1.9355e-07,,previously known or elementary case; independently certified here
+"(8,N,4)",8,28,4,CERTIFIED,cap256,certificates/cap_ordinary/8_28_4.json,52/27,56/27,2.2861e-07,,previously known or elementary case; independently certified here
+"(8,N,4)",8,29,4,CERTIFIED,cap256,certificates/cap_ordinary/8_29_4.json,27/14,29/14,2.4839e-07,,previously known or elementary case; independently certified here
+"(8,N,4)",8,30,4,CERTIFIED,cap256,certificates/cap_ordinary/8_30_4.json,56/29,60/29,4.0256e-07,,previously known or elementary case; independently certified here
+"(8,N,4)",8,31,4,CERTIFIED,cap256,certificates/cap_ordinary/8_31_4.json,29/15,31/15,6.8196e-07,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,32,4,CERTIFIED,cap256,certificates/cap_ordinary/8_32_4.json,60/31,64/31,4.5862e-07,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,33,4,CERTIFIED,exact,certificates/exact/F1_8_33_4.json,31/16,33/16,exact,certificates/cap_ordinary/8_33_4.json,census triple; see data/master_catalog.csv
+"(8,N,4)",8,34,4,CERTIFIED,exact,certificates/exact/F2_8_34_4.json,64/33,68/33,exact,certificates/cap_ordinary/8_34_4.json,census triple; see data/master_catalog.csv
+"(8,N,4)",8,35,4,CERTIFIED,cap256,certificates/cap_ordinary/8_35_4.json,33/17,35/17,4.8599e-07,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,36,4,CERTIFIED,cap256,certificates/cap_ordinary/8_36_4.json,68/35,72/35,6.2618e-07,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,37,4,CERTIFIED,cap256,certificates/cap_ordinary/8_37_4.json,35/18,37/18,1.0022e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,38,4,CERTIFIED,cap256,certificates/cap_ordinary/8_38_4.json,72/37,76/37,9.0269e-07,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,39,4,CERTIFIED,cap256,certificates/cap_ordinary/8_39_4.json,37/19,39/19,1.2886e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,40,4,CERTIFIED,cap256,certificates/cap_ordinary/8_40_4.json,76/39,80/39,2.5765e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,41,4,CERTIFIED,exact,certificates/exact/H_8_41_4_0.json,39/20,41/20,exact,certificates/exact/H_8_41_4_1.json,census triple; see data/master_catalog.csv
+"(8,N,4)",8,42,4,CERTIFIED,cap256,certificates/cap_ordinary/8_42_4.json,80/41,84/41,1.8218e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,43,4,CERTIFIED,cap256,certificates/cap_ordinary/8_43_4.json,41/21,43/21,3.2327e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,44,4,CERTIFIED,cap256,certificates/cap_ordinary/8_44_4.json,84/43,88/43,2.8277e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,45,4,CERTIFIED,cap256,certificates/cap_ordinary/8_45_4.json,43/22,45/22,5.9503e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,46,4,CERTIFIED,cap256,certificates/cap_ordinary/8_46_4.json,88/45,92/45,6.8178e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,47,4,CERTIFIED,cap256,certificates/cap_ordinary/8_47_4.json,45/23,47/23,5.8758e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,48,4,CERTIFIED,cap256,certificates/cap_ordinary/8_48_4.json,92/47,96/47,9.3592e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,49,4,CERTIFIED,cap256,certificates/cap_ordinary/8_49_4.json,47/24,49/24,9.8191e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,50,4,CERTIFIED,cap256,certificates/cap_ordinary/8_50_4.json,96/49,100/49,6.2304e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,51,4,CERTIFIED,cap256,certificates/cap_ordinary/8_51_4.json,49/25,51/25,9.1146e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,52,4,CERTIFIED,cap256,certificates/cap_ordinary/8_52_4.json,100/51,104/51,8.9174e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,53,4,CERTIFIED,cap256,certificates/cap_ordinary/8_53_4.json,51/26,53/26,7.2075e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,54,4,CERTIFIED,cap256,certificates/cap_ordinary/8_54_4.json,104/53,108/53,9.7093e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,55,4,CERTIFIED,cap256,certificates/cap_ordinary/8_55_4.json,53/27,55/27,9.5509e-06,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,56,4,CERTIFIED,cap256,certificates/cap_ordinary/8_56_4.json,108/55,112/55,1.3078e-05,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,57,4,CERTIFIED,cap256,certificates/cap_ordinary/8_57_4.json,55/28,57/28,2.2882e-05,,previously known or elementary case; independently certified here
+"(8,N,4)",8,58,4,CERTIFIED,cap256,certificates/cap_ordinary/8_58_4.json,112/57,116/57,4.8923e-05,,previously known or elementary case; independently certified here
+"(8,N,4)",8,59,4,CERTIFIED,cap256,certificates/cap_ordinary/8_59_4.json,57/29,59/29,1.5623e-05,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,60,4,CERTIFIED,cap256,certificates/cap_ordinary/8_60_4.json,116/59,120/59,4.2780e-05,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,61,4,CERTIFIED,cap256,certificates/cap_ordinary/8_61_4.json,59/30,61/30,8.6889e-05,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,62,4,CERTIFIED,cap256,certificates/cap_ordinary/8_62_4.json,120/61,124/61,1.4457e-07,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,63,4,CERTIFIED,cap256,certificates/cap_ordinary/8_63_4.json,61/31,63/31,3.7722e-08,,census triple; see data/master_catalog.csv
+"(8,N,4)",8,64,4,CERTIFIED,cap256,certificates/cap_ordinary/8_64_4.json,124/63,128/63,8.3078e-05,,previously known or elementary case; independently certified here

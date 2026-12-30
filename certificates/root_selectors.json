@@ -1,0 +1,52 @@
+{
+ "abad817618e0ea74144ea502a6ef4d636b19604d055b0edab2586f00becc9971": {
+  "certificate": "B_6_26_3.json",
+  "meaning": "2*cos(2*pi/100)",
+  "selector": {
+   "interval": [
+    "1996052457/1000000000",
+    "1996054457/1000000000"
+   ]
+  }
+ },
+ "953d84e20f3f085fb726e343427673b2be0f69307906c68310a976705640e7a9": {
+  "certificate": "B_6_32_3.json",
+  "meaning": "2*cos(2*pi/124)",
+  "selector": {
+   "interval": [
+    "998716007/500000000",
+    "998717007/500000000"
+   ]
+  }
+ },
+ "9fdf55e4bd1ede35147967f0f2b304e4b54e6d66368d00f2500be8c022adf256": {
+  "certificate": "F2_4_10_2.json",
+  "meaning": "2*cos(2*pi/36)",
+  "selector": {
+   "interval": [
+    "984807253/500000000",
+    "984808253/500000000"
+   ]
+  }
+ },
+ "fcd9fcaca5754532a8dcbb261b09c0a0bbb1421ba1718403aae614e19b05473e": {
+  "certificate": "F2_6_20_3.json",
+  "meaning": "2*cos(2*pi/76)",
+  "selector": {
+   "interval": [
+    "996583993/500000000",
+    "996584993/500000000"
+   ]
+  }
+ },
+ "e22bf3a4d4883ca6aa4ba9d4630cded50ae1842fc260eece756fcfcf4bee7649": {
+  "certificate": "F2_8_34_4.json",
+  "meaning": "2*cos(2*pi/132)",
+  "selector": {
+   "interval": [
+    "998866839/500000000",
+    "998867839/500000000"
+   ]
+  }
+ }
+}
